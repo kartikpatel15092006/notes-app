@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Notes</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h2>Welcome, <%= username %> 👋</h2>
+
+      <form action="/logout" method="GET">
+        <button style="background:#ff6961;">Logout</button>
+      </form>
+    </div>
+
+    <hr>
+
+    <!-- ADD NOTE -->
+    <h3>Add a new note</h3>
+
+    <!-- 🔥 ADD NOTE = POST /notes (NO ID, NO PATCH) -->
+    <form action="/notes" method="POST">
+      <textarea
+        name="content"
+        rows="4"
+        placeholder="Write your note here..."
+        required
+        style="width:100%; padding:10px;"
+      ></textarea>
+
+      <br><br>
+      <button>Add Note</button>
+    </form>
+
+    <hr>
+
+    <!-- NOTES LIST -->
+    <h3>Your Notes</h3>
+
+    <% if (notes.length === 0) { %>
+      <p>No notes yet. Start writing ✍️</p>
+    <% } %>
+
+    <% notes.forEach(note => { %>
+      <div style="background:#fff3b0; padding:15px; margin-bottom:10px; border-radius:8px;">
+
+        <!-- UPDATE NOTE -->
+        <form action="/notes/<%= note.id %>?_method=PATCH" method="POST">
+          <textarea
+            name="content"
+            rows="3"
+            style="width:100%; padding:10px;"
+            required
+          ><%= note.content %></textarea>
+
+          <br><br>
+          <button>Update</button>
+        </form>
+
+        <!-- DELETE NOTE -->
+        <form
+          action="/notes/<%= note.id %>?_method=DELETE"
+          method="POST"
+          style="margin-top:8px;"
+        >
+          <button style="background:#ff6961;">Delete</button>
+        </form>
+
+      </div>
+    <% }) %>
+
+  </div>
+
+</body>
+</html>
